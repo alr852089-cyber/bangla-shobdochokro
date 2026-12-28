@@ -31,6 +31,15 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Generate App Icon from icon.png
+        run: |
+          if [ -f "icon.png" ]; then
+            npm install -D @capacitor/assets
+            mkdir -p resources
+            cp icon.png resources/icon.png
+            npx capacitor-assets generate --android
+          fi
+
       - name: Build Debug APK
         run: |
           cd android
